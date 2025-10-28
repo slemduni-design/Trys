@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quantum Flux v2.0 (Fixed)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen p-4 flex flex-col items-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950">
+    <div id="status-message" class="text-sm text-yellow-500 mb-4 animate-pulse">Initializing quantum systems...</div>
+
+    <div class="w-full max-w-2xl">
+        <!-- HEADER BARU -->
+        <div class="mb-8 text-center">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full flex items-center justify-center animate-spin" style="animation-duration: 3s;">
+                    <div class="w-8 h-8 bg-slate-950 rounded-full"></div>
+                </div>
+                <h1 class="text-4xl font-black bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">QUANTUM FLUX</h1>
+                <div class="text-2xl font-bold text-purple-400">v2.0</div>
+            </div>
+            <p class="text-center text-gray-300 mb-2">🌌 Advanced Resource Management System</p>
+            <div class="flex justify-center gap-4 text-xs">
+                <span class="px-3 py-1 bg-green-900/50 border border-green-600 rounded-full text-green-300">ACTIVE SESSION</span>
+                <span id="play-time" class="px-3 py-1 bg-blue-900/50 border border-blue-600 rounded-full text-blue-300">00:00:00</span>
+            </div>
+        </div>
+
+        <!-- MAIN STATS GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <!-- Energy Resource -->
+            <div class="resource-display p-5 rounded-2xl border-2 border-cyan-600 bg-gradient-to-br from-cyan-900/20 to-blue-900/20 backdrop-blur-sm hover:border-cyan-400 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">⚡ Energy</p>
+                        <span class="text-4xl font-mono font-bold text-cyan-300" id="energy-count">0.00</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 mb-1">Per Second</p>
+                        <span id="energy-rate" class="text-lg font-mono text-green-400">+1.00 /s</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                    <div id="energy-bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quanta Resource -->
+            <div class="resource-display p-5 rounded-2xl border-2 border-purple-600 bg-gradient-to-br from-purple-900/20 to-pink-900/20 backdrop-blur-sm hover:border-purple-400 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">💎 Quanta</p>
+                        <span class="text-4xl font-mono font-bold text-purple-300" id="quanta-count">0.00</span>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 mb-1">Per Second</p>
+                        <span id="quanta-rate" class="text-lg font-mono text-purple-400">+0.00 /s</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                    <div id="quanta-bar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quantum Cores (Prestige) -->
+            <div class="resource-display p-5 rounded-2xl border-2 border-orange-600 bg-gradient-to-br from-orange-900/20 to-red-900/20 backdrop-blur-sm hover:border-orange-400 transition-all">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">🔮 Quantum Cores</p>
+                        <span class="text-4xl font-mono font-bold text-orange-300" id="quantum-cores-count">0</span>
+                    </div>
+                    <div class="text-right text-xs text-gray-500">
+                        <p>Prestige Currency</p>
+                        <p id="prestige-lifetime-gain" class="text-orange-400 font-bold">+0 Total</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resonance Frequency -->
+            <div class="resource-display p-5 rounded-2xl border-2 border-cyan-600 bg-gradient-to-br from-cyan-900/20 to-teal-900/20 backdrop-blur-sm hover:border-cyan-400 transition-all">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">📡 Resonance</p>
+                        <span class="text-2xl font-mono font-bold text-cyan-300" id="resonance-level">0.00%</span>
+                    </div>
+                    <div class="text-right text-xs">
+                        <p class="text-gray-500">Active Bonus</p>
+                        <p class="text-cyan-400 font-bold"><span id="resonance-bonus">x1.0</span></p>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                    <div id="resonance-bar" class="bg-gradient-to-r from-cyan-500 via-blue-500 to-teal-500 h-3 rounded-full transition-all duration-75" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <!-- Convert Button -->
+            <button onclick="convertEnergyToQuanta()" class="action-btn relative overflow-hidden p-4 rounded-xl border-2 border-green-600 bg-gradient-to-br from-green-900/30 to-emerald-900/30 hover:from-green-900/50 hover:to-emerald-900/50 text-white font-bold transition-all group">
+                <div class="absolute inset-0 bg-green-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="relative text-center">
+                    <p class="text-sm text-gray-300 mb-1">Convert Energy → Quanta</p>
+                    <p class="text-2xl font-mono"><span id="convert-cost">100</span><span class="text-xl text-green-400">E</span> → <span class="text-xl text-purple-400">1Q</span></p>
+                </div>
+            </button>
+
+            <!-- Prestige Button -->
+            <button onclick="prestige()" id="prestige-btn" class="action-btn relative overflow-hidden p-4 rounded-xl border-2 border-red-600 bg-gradient-to-br from-red-900/30 to-pink-900/30 hover:from-red-900/50 hover:to-pink-900/50 text-white font-bold transition-all disabled:opacity-30 group" disabled>
+                <div class="absolute inset-0 bg-red-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="relative text-center">
+                    <p class="text-sm text-gray-300 mb-1">PRESTIGE (Reset & Ascend)</p>
+                    <p class="text-2xl font-mono">Gain <span id="prestige-gain" class="text-red-400">0</span> <span class="text-lg">🔮</span></p>
+                </div>
+            </button>
+        </div>
+
+        <!-- TABS NAVIGATION (NEW) -->
+        <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+            <button onclick="switchTab('upgrades')" id="tab-upgrades" class="tab-btn px-4 py-2 rounded-lg border-2 border-indigo-600 bg-indigo-900/40 text-indigo-300 font-bold whitespace-nowrap active">
+                ⚙️ Upgrades
+            </button>
+            <button onclick="switchTab('prestige')" id="tab-prestige" class="tab-btn px-4 py-2 rounded-lg border-2 border-orange-600 bg-orange-900/40 text-orange-300 font-bold whitespace-nowrap">
+                🔮 Prestige Perks
+            </button>
+            <button onclick="switchTab('achievements')" id="tab-achievements" class="tab-btn px-4 py-2 rounded-lg border-2 border-yellow-600 bg-yellow-900/40 text-yellow-300 font-bold whitespace-nowrap">
+                🏆 Achievements
+            </button>
+            <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-lg border-2 border-green-600 bg-green-900/40 text-green-300 font-bold whitespace-nowrap">
+                📊 Statistics
+            </button>
+        </div>
+
+        <!-- UPGRADES TAB -->
+        <div id="tab-content-upgrades" class="tab-content">
+            <h2 class="text-2xl font-bold text-center text-indigo-400 mb-6 flex items-center justify-center gap-2">
+                <span class="text-3xl">⚙️</span> Upgrade Systems
+            </h2>
+
+            <!-- Tier 1 Upgrades -->
+            <div class="mb-8">
+                <p class="text-xs uppercase font-bold text-gray-500 mb-3 px-2">🔷 Tier 1 - Foundation</p>
+                <div id="upgrade-list-tier1" class="space-y-3 mb-6">
+                    <!-- Generator -->
+                    <div class="upgrade-card p-4 rounded-xl border-2 border-indigo-700 bg-gradient-to-r from-indigo-900/30 to-blue-900/30 hover:from-indigo-900/50 hover:to-blue-900/50 transition-all group cursor-pointer" onclick="buyUpgrade('generator')">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <p class="text-lg font-bold text-indigo-300">⚡ Flux Generator</p>
+                                <p class="text-xs text-gray-400 mt-1">Generates Energy passively</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Level</p>
+                                <p class="text-2xl font-bold text-indigo-400" id="generator-level">0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" id="generator-effect">Current: +1.0/s → Next: +2.5/s</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-gray-500">
+                                <p id="generator-owned">Owned: 0</p>
+                            </div>
+                            <button id="generator-buy-btn" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                                Cost: 10 Q
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Automator -->
+                    <div class="upgrade-card p-4 rounded-xl border-2 border-purple-700 bg-gradient-to-r from-purple-900/30 to-pink-900/30 hover:from-purple-900/50 hover:to-pink-900/50 transition-all group cursor-pointer" onclick="buyUpgrade('automator')">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <p class="text-lg font-bold text-purple-300">🤖 Quanta Assembler</p>
+                                <p class="text-xs text-gray-400 mt-1">Converts Energy to Quanta automatically</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Level</p>
+                                <p class="text-2xl font-bold text-purple-400" id="automator-level">0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" id="automator-effect">Current: +0.00/s → Next: +0.10/s</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-gray-500">
+                                <p id="automator-owned">Owned: 0</p>
+                            </div>
+                            <button id="automator-buy-btn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                                Cost: 50 Q
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Multiplier -->
+                    <div class="upgrade-card p-4 rounded-xl border-2 border-green-700 bg-gradient-to-r from-green-900/30 to-emerald-900/30 hover:from-green-900/50 hover:to-emerald-900/50 transition-all group cursor-pointer" onclick="buyUpgrade('multiplier')">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <p class="text-lg font-bold text-green-300">✨ Efficiency Multiplier</p>
+                                <p class="text-xs text-gray-400 mt-1">Boosts all Quanta generation</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Level</p>
+                                <p class="text-2xl font-bold text-green-400" id="multiplier-level">0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" id="multiplier-effect">Current: x1 → Next: x2</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-gray-500">
+                                <p id="multiplier-owned">Owned: 0</p>
+                            </div>
+                            <button id="multiplier-buy-btn" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                                Cost: 200 Q
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier 2 Upgrades (NEW) -->
+            <div class="mb-8">
+                <p class="text-xs uppercase font-bold text-gray-500 mb-3 px-2">🔶 Tier 2 - Advanced</p>
+                <div id="upgrade-list-tier2" class="space-y-3">
+                    <!-- Resonance Amplifier -->
+                    <div class="upgrade-card p-4 rounded-xl border-2 border-cyan-700 bg-gradient-to-r from-cyan-900/30 to-blue-900/30 hover:from-cyan-900/50 hover:to-blue-900/50 transition-all group cursor-pointer" onclick="buyUpgrade('resonance')">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <p class="text-lg font-bold text-cyan-300">📡 Resonance Amplifier</p>
+                                <p class="text-xs text-gray-400 mt-1">Increases Resonance frequency multiplier</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Level</p>
+                                <p class="text-2xl font-bold text-cyan-400" id="resonance-level-display">0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" id="resonance-effect">Current: x1.5 Peak → Next: x2.0 Peak</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-gray-500">
+                                <p id="resonance-owned">Owned: 0</p>
+                            </div>
+                            <button id="resonance-buy-btn" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                                Cost: 500 Q
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quantum Compressor -->
+                    <div class="upgrade-card p-4 rounded-xl border-2 border-pink-700 bg-gradient-to-r from-pink-900/30 to-rose-900/30 hover:from-pink-900/50 hover:to-rose-900/50 transition-all group cursor-pointer" onclick="buyUpgrade('compressor')">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="flex-1">
+                                <p class="text-lg font-bold text-pink-300">💪 Quantum Compressor</p>
+                                <p class="text-xs text-gray-400 mt-1">Increases conversion efficiency dramatically</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Level</p>
+                                <p class="text-2xl font-bold text-pink-400" id="compressor-level">0</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-3" id="compressor-effect">Current: 100E/Q → Next: 95E/Q</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xs text-gray-500">
+                                <p id="compressor-owned">Owned: 0</p>
+                            </div>
+                            <button id="compressor-buy-btn" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                                Cost: 750 Q
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRESTIGE TAB -->
+        <div id="tab-content-prestige" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-center text-orange-400 mb-6 flex items-center justify-center gap-2">
+                <span class="text-3xl">🔮</span> Prestige Perks
+            </h2>
+
+            <div class="bg-orange-900/20 border-2 border-orange-600 rounded-xl p-4 mb-6">
+                <p class="text-sm text-gray-300 mb-2">Each Prestige Purchase grants permanent bonuses:</p>
+                <div class="grid grid-cols-3 gap-3 text-xs">
+                    <div class="text-center p-2 bg-orange-900/30 rounded">
+                        <p class="font-bold text-orange-300">Energy +50%</p>
+                        <p class="text-gray-500">per Core</p>
+                    </div>
+                    <div class="text-center p-2 bg-orange-900/30 rounded">
+                        <p class="font-bold text-orange-300">Quanta +10%</p>
+                        <p class="text-gray-500">per Core</p>
+                    </div>
+                    <div class="text-center p-2 bg-orange-900/30 rounded">
+                        <p class="font-bold text-orange-300">Conversion -2%</p>
+                        <p class="text-gray-500">per Core</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="prestige-upgrade-list" class="space-y-3">
+                <!-- Energy Multiplier -->
+                <div class="prestige-card p-4 rounded-xl border-2 border-orange-700 bg-gradient-to-r from-orange-900/30 to-red-900/30 hover:from-orange-900/50 hover:to-red-900/50 transition-all cursor-pointer" onclick="buyPrestigeUpgrade('energyMultiplier')">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <p class="text-lg font-bold text-orange-300">⚡ Energy Ascension</p>
+                            <p class="text-xs text-gray-400 mt-1">Boost Energy generation based on Cores</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500">Purchased</p>
+                            <p class="text-2xl font-bold text-orange-400" id="prestige-energy-level">0</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-3" id="prestige-energy-effect">Multiplier: x1.0 → x1.5</p>
+                    <div class="flex justify-between items-center">
+                        <div class="text-xs text-gray-500">
+                            <p>Base Cost: <span class="text-orange-400 font-bold">1 QC</span></p>
+                        </div>
+                        <button id="prestige-energy-buy-btn" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                            Buy: 1 QC
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quanta Multiplier -->
+                <div class="prestige-card p-4 rounded-xl border-2 border-orange-700 bg-gradient-to-r from-orange-900/30 to-yellow-900/30 hover:from-orange-900/50 hover:to-yellow-900/50 transition-all cursor-pointer" onclick="buyPrestigeUpgrade('quantaMultiplier')">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <p class="text-lg font-bold text-yellow-300">💎 Quanta Ascension</p>
+                            <p class="text-xs text-gray-400 mt-1">Boost Quanta generation based on Cores</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500">Purchased</p>
+                            <p class="text-2xl font-bold text-yellow-400" id="prestige-quanta-level">0</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-3" id="prestige-quanta-effect">Multiplier: x1.0 → x1.1</p>
+                    <div class="flex justify-between items-center">
+                        <div class="text-xs text-gray-500">
+                            <p>Base Cost: <span class="text-yellow-400 font-bold">2 QC</span></p>
+                        </div>
+                        <button id="prestige-quanta-buy-btn" class="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                            Buy: 2 QC
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conversion Efficiency -->
+                <div class="prestige-card p-4 rounded-xl border-2 border-orange-700 bg-gradient-to-r from-orange-900/30 to-purple-900/30 hover:from-orange-900/50 hover:to-purple-900/50 transition-all cursor-pointer" onclick="buyPrestigeUpgrade('conversionEfficiency')">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex-1">
+                            <p class="text-lg font-bold text-purple-300">🔄 Conversion Ascension</p>
+                            <p class="text-xs text-gray-400 mt-1">Reduce Energy conversion cost</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-gray-500">Purchased</p>
+                            <p class="text-2xl font-bold text-purple-400" id="prestige-conversion-level">0</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-3" id="prestige-conversion-effect">Cost: 100 E/Q → 95 E/Q</p>
+                    <div class="flex justify-between items-center">
+                        <div class="text-xs text-gray-500">
+                            <p>Base Cost: <span class="text-purple-400 font-bold">3 QC</span></p>
+                        </div>
+                        <button id="prestige-conversion-buy-btn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-all disabled:opacity-40" disabled>
+                            Buy: 3 QC
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACHIEVEMENTS TAB (NEW) -->
+        <div id="tab-content-achievements" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-center text-yellow-400 mb-6 flex items-center justify-center gap-2">
+                <span class="text-3xl">🏆</span> Achievements
+            </h2>
+
+            <div id="achievements-list" class="space-y-3">
+                <!-- Achievements akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- STATISTICS TAB (NEW) -->
+        <div id="tab-content-stats" class="tab-content hidden">
+            <h2 class="text-2xl font-bold text-center text-green-400 mb-6 flex items-center justify-center gap-2">
+                <span class="text-3xl">📊</span> Game Statistics
+            </h2>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="stat-card p-4 rounded-xl border-2 border-green-600 bg-green-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Total Energy Generated</p>
+                    <p class="text-2xl font-bold text-green-300" id="stat-total-energy">0</p>
+                </div>
+                <div class="stat-card p-4 rounded-xl border-2 border-green-600 bg-green-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Total Quanta Generated</p>
+                    <p class="text-2xl font-bold text-green-300" id="stat-total-quanta">0</p>
+                </div>
+                <div class="stat-card p-4 rounded-xl border-2 border-blue-600 bg-blue-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Times Prestiged</p>
+                    <p class="text-2xl font-bold text-blue-300" id="stat-prestige-count">0</p>
+                </div>
+                <div class="stat-card p-4 rounded-xl border-2 border-blue-600 bg-blue-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Total Upgrades Bought</p>
+                    <p class="text-2xl font-bold text-blue-300" id="stat-upgrades-bought">0</p>
+                </div>
+                <div class="stat-card p-4 rounded-xl border-2 border-purple-600 bg-purple-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Current Playtime</p>
+                    <p class="text-2xl font-bold text-purple-300" id="stat-playtime">0h 0m 0s</p>
+                </div>
+                <div class="stat-card p-4 rounded-xl border-2 border-purple-600 bg-purple-900/20">
+                    <p class="text-xs text-gray-400 uppercase mb-2">Avg. Gen Rate</p>
+                    <p class="text-2xl font-bold text-purple-300" id="stat-avg-rate">0.00 Q/s</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center text-xs text-gray-500 mt-8 pt-6 border-t border-gray-700">
+            <p class="mb-3">🎮 Quantum Flux v2.0 - Advanced Resource Management</p>
+            <p>User ID: <span id="user-id-display" class="font-mono text-xs break-all text-gray-400"></span></p>
+            <div class="mt-4 space-x-2 flex justify-center flex-wrap gap-2">
+                <button onclick="downloadGameData()" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded font-bold transition-all">📥 Export Save</button>
+                <button onclick="document.getElementById('upload-file').click()" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs rounded font-bold transition-all">📤 Import Save</button>
+                <button onclick="resetGame()" class="px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-xs rounded font-bold transition-all">🔄 Reset Game</button>
+                <input type="file" id="upload-file" accept=".json" style="display:none" onchange="uploadGameData(event)">
+            </div>
+        </div>
+    </div>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #e6e6ff;
+            touch-action: manipulation;
+        }
+        .resource-display {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .upgrade-card, .prestige-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer !important;
+        }
+        .upgrade-card:hover, .prestige-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(74, 78, 105, 0.6);
+        }
+        .action-btn {
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: var(--active-color) !important;
+            border-color: currentColor;
+            box-shadow: 0 0 20px currentColor;
+        }
+        .tab-content {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a2332;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a4e69;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6c7080;
+        }
+        .stat-card {
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <script>
+        // ====== GAME STATE ======
+        window.gameState = null;
+        window.userId = null;
+        window.isAuthReady = false;
+        window.currentTab = 'upgrades';
+        window.sessionStartTime = new Date().getTime();
+
+        function generateUserId() {
+            return (typeof crypto !== "undefined" && crypto.randomUUID) 
+                ? crypto.randomUUID() 
+                : 'offline-user-' + new Date().getTime();
+        }
+
+        function initializeGameState() {
+            return {
+                energy: 0,
+                quanta: 0,
+                quantumCores: 0,
+                resonance: 0,
+                upgrades: {
+                    generator: 0,
+                    automator: 0,
+                    multiplier: 0,
+                    resonance: 0,
+                    compressor: 0
+                },
+                prestigeUpgrades: {
+                    energyMultiplier: 0,
+                    quantaMultiplier: 0,
+                    conversionEfficiency: 0
+                },
+                achievements: {
+                    firstEnergy: false,
+                    earned100Quanta: false,
+                    firstPrestige: false,
+                    reached1000Quanta: false,
+                    upgrade10Total: false,
+                    maxResonance: false,
+                    prestigeTotal5: false,
+                    earned1000Cores: false
+                },
+                stats: {
+                    totalEnergyGenerated: 0,
+                    totalQuantaGenerated: 0,
+                    prestigeCount: 0,
+                    upgradesBought: 0,
+                    totalConversions: 0,
+                    maxEnergyReached: 0,
+                    maxQuantaReached: 0,
+                    maxResonanceReached: 0
+                },
+                lastUpdate: new Date().getTime()
+            };
+        }
+
+        function loadGameData() {
+            try {
+                const stored = localStorage.getItem('quantumFluxGameData');
+                if (stored) {
+                    window.gameState = JSON.parse(stored);
+                    console.log("✅ Game data loaded");
+                } else {
+                    window.gameState = initializeGameState();
+                    console.log("📝 New game initialized");
+                }
+            } catch (error) {
+                console.error("❌ Error loading:", error);
+                window.gameState = initializeGameState();
+            }
+        }
+
+        function saveGameData() {
+            try {
+                localStorage.setItem('quantumFluxGameData', JSON.stringify(window.gameState));
+            } catch (error) {
+                console.error("❌ Save error:", error);
+            }
+        }
+
+        window.downloadGameData = function() {
+            const dataStr = JSON.stringify(window.gameState, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `quantum-flux-${window.userId}-${new Date().getTime()}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+        };
+
+        window.uploadGameData = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    window.gameState = imported;
+                    saveGameData();
+                    updateUI();
+                    alert('✅ Save imported!');
+                } catch (error) {
+                    alert('❌ Import error: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.resetGame = function() {
+            if (confirm('⚠️ Permanently reset all progress?')) {
+                window.gameState = initializeGameState();
+                window.sessionStartTime = new Date().getTime();
+                saveGameData();
+                updateUI();
+                alert('🔄 Game reset!');
+            }
+        };
+
+        // ====== TAB SYSTEM ======
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            const content = document.getElementById(`tab-content-${tabName}`);
+            const tabBtn = document.getElementById(`tab-${tabName}`);
+            if (content) content.classList.remove('hidden');
+            if (tabBtn) tabBtn.classList.add('active');
+            window.currentTab = tabName;
+        };
+
+        // ====== GAME LOGIC ======
+        function updateResources() {
+            const now = new Date().getTime();
+            const deltaTime = (now - (window.gameState.lastUpdate || now)) / 1000;
+            window.gameState.lastUpdate = now;
+
+            window.gameState.resonance = (window.gameState.resonance + deltaTime * 15) % 100;
+            const resonanceBoost = 0.5 + Math.sin(window.gameState.resonance * Math.PI / 100) * 0.5 * (1 + window.gameState.upgrades.resonance * 0.3);
+            const resonanceMultiplier = 1 + resonanceBoost;
+
+            // clamp resonanceBoost to reasonable bounds
+            const clampedResonanceBoost = Math.max(0, Math.min(resonanceBoost, 1.5));
+
+            // Energy generation
+            const energyPerSec = (1 + window.gameState.upgrades.generator * 1.5) 
+                * (1 + window.gameState.prestigeUpgrades.energyMultiplier * 0.5)
+                * (1 + clampedResonanceBoost);
+
+            window.gameState.energy += energyPerSec * deltaTime;
+            window.gameState.stats.totalEnergyGenerated += energyPerSec * deltaTime;
+            window.gameState.stats.maxEnergyReached = Math.max(window.gameState.stats.maxEnergyReached, window.gameState.energy);
+
+            // Quanta generation (from automator)
+            const quantaPerSec = (window.gameState.upgrades.automator * 0.1) 
+                * (1 + window.gameState.upgrades.multiplier) 
+                * (1 + window.gameState.prestigeUpgrades.quantaMultiplier * 0.1)
+                * (1 + clampedResonanceBoost);
+
+            window.gameState.quanta += quantaPerSec * deltaTime;
+            window.gameState.stats.totalQuantaGenerated += quantaPerSec * deltaTime;
+            window.gameState.stats.maxQuantaReached = Math.max(window.gameState.stats.maxQuantaReached, window.gameState.quanta);
+            window.gameState.stats.maxResonanceReached = Math.max(window.gameState.stats.maxResonanceReached, clampedResonanceBoost * 100);
+
+            checkAchievements();
+        }
+
+        function getConversionCost() {
+            const baseCost = 100;
+            const compressionReduction = (window.gameState.upgrades.compressor || 0) * 5;
+            const prestigeReduction = (window.gameState.prestigeUpgrades.conversionEfficiency || 0) * 2;
+            return Math.max(10, baseCost - compressionReduction - prestigeReduction);
+        }
+
+        window.convertEnergyToQuanta = function() {
+            const cost = getConversionCost();
+            if (window.gameState.energy >= cost) {
+                window.gameState.energy -= cost;
+                window.gameState.quanta += 1;
+                window.gameState.stats.totalConversions++;
+                window.gameState.stats.totalQuantaGenerated += 1;
+                saveGameData();
+                updateUI();
+            } else {
+                // small feedback
+                alert('Not enough Energy to convert.');
+            }
+        };
+
+        function getUpgradeCost(upgradeType) {
+            const level = window.gameState.upgrades[upgradeType] || 0;
+            const costs = {
+                generator: 10 * Math.pow(1.15, level),
+                automator: 50 * Math.pow(1.2, level),
+                multiplier: 200 * Math.pow(1.3, level),
+                resonance: 500 * Math.pow(1.4, level),
+                compressor: 750 * Math.pow(1.5, level)
+            };
+            return Math.ceil(costs[upgradeType] || 0);
+        }
+
+        window.buyUpgrade = function(upgradeType) {
+            const cost = getUpgradeCost(upgradeType);
+            if (window.gameState.quanta >= cost) {
+                window.gameState.quanta -= cost;
+                window.gameState.upgrades[upgradeType] = (window.gameState.upgrades[upgradeType] || 0) + 1;
+                window.gameState.stats.upgradesBought++;
+                saveGameData();
+                updateUI();
+            } else {
+                // optional feedback
+                // console.log('Cannot afford upgrade', upgradeType, cost);
+            }
+        };
+
+        function calculatePrestigeGain() {
+            const quantaForCalc = Math.max(0, window.gameState.quanta - 1000);
+            return Math.floor(Math.sqrt(quantaForCalc / 100));
+        }
+
+        window.prestige = function() {
+            const gain = calculatePrestigeGain();
+            if (gain > 0 && confirm(`🔮 Reset progress for ${gain} Quantum Cores?`)) {
+                window.gameState.quantumCores += gain;
+                window.gameState.energy = 0;
+                window.gameState.quanta = 0;
+                window.gameState.resonance = 0;
+                window.gameState.upgrades = {
+                    generator: 0,
+                    automator: 0,
+                    multiplier: 0,
+                    resonance: 0,
+                    compressor: 0
+                };
+                window.gameState.stats.prestigeCount++;
+                saveGameData();
+                updateUI();
+            }
+        };
+
+        function getPrestigeUpgradeCost(upgradeType) {
+            const level = window.gameState.prestigeUpgrades[upgradeType] || 0;
+            const costs = {
+                energyMultiplier: 1 + level,
+                quantaMultiplier: 2 + level * 2,
+                conversionEfficiency: 3 + level * 3
+            };
+            return costs[upgradeType] || 0;
+        }
+
+        window.buyPrestigeUpgrade = function(upgradeType) {
+            const cost = getPrestigeUpgradeCost(upgradeType);
+            if (window.gameState.quantumCores >= cost) {
+                window.gameState.quantumCores -= cost;
+                window.gameState.prestigeUpgrades[upgradeType] = (window.gameState.prestigeUpgrades[upgradeType] || 0) + 1;
+                saveGameData();
+                updateUI();
+            }
+        };
+
+        // ====== ACHIEVEMENTS ======
+        const achievementData = {
+            firstEnergy: {
+                name: "🌟 First Spark",
+                desc: "Generate 10 Energy",
+                check: () => window.gameState.stats.totalEnergyGenerated >= 10
+            },
+            earned100Quanta: {
+                name: "💎 Quantum Collector",
+                desc: "Earn 100 Quanta",
+                check: () => window.gameState.stats.totalQuantaGenerated >= 100
+            },
+            firstPrestige: {
+                name: "🔮 Ascension Initiate",
+                desc: "Prestige for the first time",
+                check: () => window.gameState.stats.prestigeCount >= 1
+            },
+            reached1000Quanta: {
+                name: "💰 Quantum Millionaire",
+                desc: "Reach 1,000 Quanta at once",
+                check: () => window.gameState.stats.maxQuantaReached >= 1000
+            },
+            upgrade10Total: {
+                name: "⚙️ Engineer",
+                desc: "Buy 10 total upgrades",
+                check: () => window.gameState.stats.upgradesBought >= 10
+            },
+            maxResonance: {
+                name: "📡 Resonance Master",
+                desc: "Reach 95% resonance bonus",
+                check: () => window.gameState.stats.maxResonanceReached >= 95
+            },
+            prestigeTotal5: {
+                name: "🌌 Dimension Walker",
+                desc: "Prestige 5 times",
+                check: () => window.gameState.stats.prestigeCount >= 5
+            },
+            earned1000Cores: {
+                name: "👑 Quantum God",
+                desc: "Earn 1,000 total Quantum Cores",
+                check: () => window.gameState.quantumCores >= 1000
+            }
+        };
+
+        function checkAchievements() {
+            let newAchievement = false;
+            for (const [key, data] of Object.entries(achievementData)) {
+                if (!window.gameState.achievements[key] && data.check()) {
+                    window.gameState.achievements[key] = true;
+                    newAchievement = true;
+                    showAchievementNotification(data.name);
+                }
+            }
+            if (newAchievement) {
+                renderAchievements();
+                saveGameData();
+            }
+        }
+
+        function showAchievementNotification(name) {
+            const notif = document.createElement('div');
+            notif.className = 'fixed top-4 right-4 bg-yellow-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-bounce';
+            notif.innerHTML = `<strong>🏆 Achievement Unlocked!</strong><br>${name}`;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            for (const [key, data] of Object.entries(achievementData)) {
+                const unlocked = window.gameState.achievements[key];
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-xl border-2 ${unlocked ? 'border-yellow-500 bg-yellow-900/30' : 'border-gray-700 bg-gray-900/30'} transition-all`;
+                div.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="text-3xl ${unlocked ? '' : 'grayscale opacity-30'}">${unlocked ? '🏆' : '🔒'}</div>
+                        <div class="flex-1">
+                            <p class="font-bold ${unlocked ? 'text-yellow-300' : 'text-gray-500'}">${data.name}</p>
+                            <p class="text-sm text-gray-400">${data.desc}</p>
+                        </div>
+                        ${unlocked ? '<span class="text-green-400 font-bold">✓ UNLOCKED</span>' : '<span class="text-gray-600">Locked</span>'}
+                    </div>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        // ====== UI UPDATE ======
+        function updateUI() {
+            if (!window.gameState) return;
+            // Resources
+            document.getElementById('energy-count').textContent = window.gameState.energy.toFixed(2);
+            document.getElementById('quanta-count').textContent = window.gameState.quanta.toFixed(2);
+            document.getElementById('quantum-cores-count').textContent = window.gameState.quantumCores;
+
+            // Resonance
+            const resonanceBoost = 0.5 + Math.sin(window.gameState.resonance * Math.PI / 100) * 0.5 * (1 + window.gameState.upgrades.resonance * 0.3);
+            const resonanceMultiplier = 1 + resonanceBoost;
+            document.getElementById('resonance-level').textContent = (resonanceBoost * 100).toFixed(2) + '%';
+            document.getElementById('resonance-bonus').textContent = 'x' + resonanceMultiplier.toFixed(2);
+            document.getElementById('resonance-bar').style.width = window.gameState.resonance + '%';
+
+            // Rates
+            const energyPerSec = (1 + window.gameState.upgrades.generator * 1.5) * (1 + window.gameState.prestigeUpgrades.energyMultiplier * 0.5) * (1 + Math.max(0, Math.min(resonanceBoost, 1.5)));
+            const quantaPerSec = (window.gameState.upgrades.automator * 0.1) * (1 + window.gameState.upgrades.multiplier) * (1 + window.gameState.prestigeUpgrades.quantaMultiplier * 0.1) * (1 + Math.max(0, Math.min(resonanceBoost, 1.5)));
+
+            document.getElementById('energy-rate').textContent = '+' + energyPerSec.toFixed(2) + ' /s';
+            document.getElementById('quanta-rate').textContent = '+' + quantaPerSec.toFixed(2) + ' /s';
+
+            // Progress bars
+            document.getElementById('energy-bar').style.width = Math.min(100, (window.gameState.energy / 1000) * 100) + '%';
+            document.getElementById('quanta-bar').style.width = Math.min(100, (window.gameState.quanta / 500) * 100) + '%';
+
+            // Conversion
+            const conversionCost = getConversionCost();
+            document.getElementById('convert-cost').textContent = conversionCost;
+
+            // Prestige
+            const prestigeGain = calculatePrestigeGain();
+            document.getElementById('prestige-gain').textContent = prestigeGain;
+            document.getElementById('prestige-btn').disabled = prestigeGain === 0;
+            document.getElementById('prestige-lifetime-gain').textContent = '+' + window.gameState.quantumCores + ' Total';
+
+            // Upgrades
+            updateUpgradeCard('generator', 'Flux Generator', window.gameState.upgrades.generator, 
+                `+${(1 + window.gameState.upgrades.generator * 1.5).toFixed(1)}/s → +${(1 + (window.gameState.upgrades.generator + 1) * 1.5).toFixed(1)}/s`);
+            updateUpgradeCard('automator', 'Quanta Assembler', window.gameState.upgrades.automator, 
+                `+${(window.gameState.upgrades.automator * 0.1).toFixed(2)}/s → +${((window.gameState.upgrades.automator + 1) * 0.1).toFixed(2)}/s`);
+            updateUpgradeCard('multiplier', 'Efficiency Multiplier', window.gameState.upgrades.multiplier, 
+                `x${(1 + window.gameState.upgrades.multiplier)} → x${(2 + window.gameState.upgrades.multiplier)}`);
+            updateUpgradeCard('resonance', 'Resonance Amplifier', window.gameState.upgrades.resonance, 
+                `x${(1.5 + window.gameState.upgrades.resonance * 0.3).toFixed(1)} Peak → x${(1.8 + window.gameState.upgrades.resonance * 0.3).toFixed(1)} Peak`);
+            updateUpgradeCard('compressor', 'Quantum Compressor', window.gameState.upgrades.compressor, 
+                `${getConversionCost()}E/Q → ${Math.max(10, getConversionCost() - 5)}E/Q`);
+
+            // Prestige upgrades
+            updatePrestigeCard('energyMultiplier', 
+                `x${(1 + window.gameState.prestigeUpgrades.energyMultiplier * 0.5).toFixed(1)} → x${(1.5 + window.gameState.prestigeUpgrades.energyMultiplier * 0.5).toFixed(1)}`);
+            updatePrestigeCard('quantaMultiplier', 
+                `x${(1 + window.gameState.prestigeUpgrades.quantaMultiplier * 0.1).toFixed(1)} → x${(1.1 + window.gameState.prestigeUpgrades.quantaMultiplier * 0.1).toFixed(1)}`);
+            updatePrestigeCard('conversionEfficiency', 
+                `${getConversionCost()}E/Q → ${Math.max(10, getConversionCost() - 2)}E/Q`);
+
+            // Statistics
+            updateStats();
+
+            // Playtime
+            updatePlaytime();
+        }
+
+        function updateUpgradeCard(type, name, level, effect) {
+            const cost = getUpgradeCost(type);
+            const canAfford = window.gameState.quanta >= cost;
+
+            const levelEl = document.getElementById(`${type}-level`);
+            const ownedEl = document.getElementById(`${type}-owned`);
+            const effectEl = document.getElementById(`${type}-effect`);
+            const buyBtn = document.getElementById(`${type}-buy-btn`);
+            if (levelEl) levelEl.textContent = level;
+            if (ownedEl) ownedEl.textContent = `Owned: ${level}`;
+            if (effectEl) effectEl.textContent = effect;
+            if (buyBtn) {
+                buyBtn.textContent = `Cost: ${cost.toFixed(0)} Q`;
+                buyBtn.disabled = !canAfford;
+            }
+        }
+
+        function updatePrestigeCard(type, effect) {
+            const cost = getPrestigeUpgradeCost(type);
+            const level = window.gameState.prestigeUpgrades[type] || 0;
+            const canAfford = window.gameState.quantumCores >= cost;
+
+            // map prestige type to element id suffix
+            const map = {
+                energyMultiplier: { suffix: 'energy' , effectId: 'prestige-energy-effect', buyId: 'prestige-energy-buy-btn', levelId: 'prestige-energy-level' },
+                quantaMultiplier: { suffix: 'quanta' , effectId: 'prestige-quanta-effect', buyId: 'prestige-quanta-buy-btn', levelId: 'prestige-quanta-level' },
+                conversionEfficiency: { suffix: 'conversion' , effectId: 'prestige-conversion-effect', buyId: 'prestige-conversion-buy-btn', levelId: 'prestige-conversion-level' }
+            };
+
+            const info = map[type];
+            if (!info) return;
+
+            const levelEl = document.getElementById(info.levelId);
+            const effectEl = document.getElementById(info.effectId);
+            const buyBtn = document.getElementById(info.buyId);
+            if (levelEl) levelEl.textContent = level;
+            if (effectEl) effectEl.textContent = effect;
+            if (buyBtn) {
+                buyBtn.textContent = `Buy: ${cost} QC`;
+                buyBtn.disabled = !canAfford;
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total-energy').textContent = window.gameState.stats.totalEnergyGenerated.toFixed(0);
+            document.getElementById('stat-total-quanta').textContent = window.gameState.stats.totalQuantaGenerated.toFixed(0);
+            document.getElementById('stat-prestige-count').textContent = window.gameState.stats.prestigeCount;
+            document.getElementById('stat-upgrades-bought').textContent = window.gameState.stats.upgradesBought;
+
+            const elapsed = (new Date().getTime() - window.sessionStartTime) / 1000;
+            const hours = Math.floor(elapsed / 3600);
+            const minutes = Math.floor((elapsed % 3600) / 60);
+            const seconds = Math.floor(elapsed % 60);
+            document.getElementById('stat-playtime').textContent = `${hours}h ${minutes}m ${seconds}s`;
+
+            const avgRate = elapsed > 0 ? window.gameState.stats.totalQuantaGenerated / elapsed : 0;
+            document.getElementById('stat-avg-rate').textContent = avgRate.toFixed(2) + ' Q/s';
+        }
+
+        function updatePlaytime() {
+            const elapsed = (new Date().getTime() - window.sessionStartTime) / 1000;
+            const hours = Math.floor(elapsed / 3600);
+            const minutes = Math.floor((elapsed % 3600) / 60);
+            const seconds = Math.floor(elapsed % 60);
+            const el = document.getElementById('play-time');
+            if (el) el.textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // ====== INITIALIZATION ======
+        function initialize() {
+            window.userId = localStorage.getItem('quantumFluxUserId') || generateUserId();
+            localStorage.setItem('quantumFluxUserId', window.userId);
+            const uidEl = document.getElementById('user-id-display');
+            if (uidEl) uidEl.textContent = window.userId;
+
+            loadGameData();
+            renderAchievements();
+            updateUI();
+
+            const statusEl = document.getElementById('status-message');
+            if (statusEl) statusEl.textContent = '✅ Systems Online';
+            setTimeout(() => {
+                if (statusEl) statusEl.style.display = 'none';
+            }, 2000);
+
+            // Game loop
+            setInterval(() => {
+                updateResources();
+                updateUI();
+                saveGameData();
+            }, 50);
+
+            // Auto-save
+            setInterval(saveGameData, 5000);
+        }
+
+        window.addEventListener('load', initialize);
+    </script>
+</body>
+</html>
